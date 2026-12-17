@@ -7,40 +7,43 @@
     <meta name="description" content="Ruffryan13 Projects — a personal hub for learning, games, and useful tools.">
     <title>Ruffryan13 Projects</title>
     <link rel="icon" href="ruffryan13-world.png" type="image/png">
-    <link rel="stylesheet" href="styles.css?v=4c70fb8">
-    <link rel="stylesheet" href="motion.css?v=test-login-20261125-1">
-    <script src="auth.js?v=login-gate-20261125-1" defer></script>
-    <script src="chess.js?v=4c70fb8" defer></script>
-    <script src="app.js?v=provider-setup-20261125-1" defer></script>
-    <script src="app-features.js?v=provider-setup-20261125-1" defer></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
   </head>
   <body>
-    <main class="auth-gate" id="auth-gate" aria-labelledby="auth-title">
-      <div class="auth-card">
-        <div class="brand auth-brand" aria-label="Ruffryan13 Projects">
-          <span class="brand-mark">R<span>13</span></span>
-          <span class="brand-copy"><strong>ruffryan13</strong><small>PROJECTS HUB</small></span>
-        </div>
-        <div class="eyebrow"><span class="live-pip"></span> PRIVATE WORKSPACE</div>
-        <h1 id="auth-title">Welcome back<span class="heading-dot">.</span></h1>
-        <p class="auth-intro">Sign in to see your launchpad and projects.</p>
-        <form class="auth-form" id="auth-form">
-          <label for="auth-identity">Email or username</label>
-          <input id="auth-identity" name="identity" type="text" autocomplete="username" required autofocus>
-          <label for="auth-password">Password</label>
-          <div class="auth-password-row">
-            <input id="auth-password" name="password" type="password" autocomplete="current-password" required>
-            <button class="auth-password-toggle" id="auth-password-toggle" type="button" aria-pressed="false">Show</button>
-          </div>
-          <label class="auth-remember"><input id="auth-remember" type="checkbox" checked> Remember me on this browser</label>
-          <p class="auth-feedback" id="auth-feedback" role="alert" aria-live="polite"></p>
-          <button class="button button-primary auth-submit" type="submit">Sign in</button>
-        </form>
-        <p class="auth-note">Sign-up is disabled by the admin. This demo account has no privileges.</p>
-      </div>
-    </main>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="app-shell" id="launchpad-shell" hidden>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-overview" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+      <symbol id="icon-learn" viewBox="0 0 24 24"><path d="M12 3 14.2 9.8 21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+      <symbol id="icon-tools" viewBox="0 0 24 24"><path d="M14.7 5.3a5 5 0 0 0-6.2 6.2L4 16v4h4l4.5-4.5a5 5 0 0 0 6.2-6.2l-3 3-2.2-.8-.8-2.2 3-3Z"/></symbol>
+      <symbol id="icon-jarvis" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 1 4 12.7V19H8v-3.3A7 7 0 0 1 12 3Zm-2 19h4M9 10h.01M15 10h.01"/></symbol>
+      <symbol id="icon-connect" viewBox="0 0 24 24"><path d="M8 12h8M12 8v8M7 5h4a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6Zm6 8h4a3 3 0 0 1 0 6h-4a3 3 0 0 1 0-6Z"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><path d="m9.5 3 .6 2a7.8 7.8 0 0 1 3.8 0l.6-2 2.2.9-.7 2a8 8 0 0 1 2.7 2.7l2-.7.9 2.2-2 .6a7.8 7.8 0 0 1 0 3.8l2 .6-.9 2.2-2-.7a8 8 0 0 1-2.7 2.7l.7 2-2.2.9-.6-2a7.8 7.8 0 0 1-3.8 0l-.6 2-2.2-.9.7-2a8 8 0 0 1-2.7-2.7l-2 .7-.9-2.2 2-.6a7.8 7.8 0 0 1 0-3.8l-2-.6.9-2.2 2 .7a8 8 0 0 1 2.7-2.7l-.7-2L9.5 3ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M19 15.5A7.5 7.5 0 0 1 8.5 5 7.5 7.5 0 1 0 19 15.5Z"/></symbol>
+      <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4ZM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M6 17h12l-1.2-1.8V11a4.8 4.8 0 0 0-9.6 0v4.2L6 17Zm4 3h4"/></symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+      <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+      <symbol id="icon-note" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></symbol>
+      <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="icon-cookie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.3 9.8h.01M14.6 8.9h.01M15.2 13.6h.01M10.6 14.6h.01M12.2 11.9h.01"/></symbol>
+      <symbol id="icon-solitaire" viewBox="0 0 24 24"><rect x="8.5" y="4.5" width="11.5" height="15.5" rx="2"/><path d="M8.5 7.2 6.2 7.8a1.8 1.8 0 0 0-1.3 2.2l2.6 10.2a1.8 1.8 0 0 0 2.2 1.3l4.3-1.1"/><path d="m14.25 9.6 2.2 2.65-2.2 2.65-2.2-2.65Z"/></symbol>
+      <symbol id="icon-spade" viewBox="0 0 24 24"><path d="M12 3.5C9.5 6.8 5.5 9.7 5.5 13.2a3.7 3.7 0 0 0 6.5 2.4c-.2 1.8-.9 3.3-2.3 4.4h4.6c-1.4-1.1-2.1-2.6-2.3-4.4a3.7 3.7 0 0 0 6.5-2.4c0-3.5-4-6.4-6.5-9.7Z"/></symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7-4.5-7-9.8a4.2 4.2 0 0 1 7-3.1 4.2 4.2 0 0 1 7 3.1c0 5.3-7 9.8-7 9.8Z"/></symbol>
+      <symbol id="icon-diamond" viewBox="0 0 24 24"><path d="m12 3.5 6.5 8.5-6.5 8.5L5.5 12 12 3.5Z"/></symbol>
+      <symbol id="icon-club" viewBox="0 0 24 24"><path d="M12 4a3.4 3.4 0 0 0-3 5.1 3.4 3.4 0 1 0 1.4 5.9c-.2 1.8-.9 3.4-2.2 4.5h7.6c-1.3-1.1-2-2.7-2.2-4.5A3.4 3.4 0 1 0 15 9.1 3.4 3.4 0 0 0 12 4Z"/></symbol>
+      <symbol id="icon-card-back" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><rect x="7.8" y="6.3" width="8.4" height="11.4" rx="1"/><path d="m12 8.7 2.3 3.3-2.3 3.3-2.3-3.3Z"/></symbol>
+    </svg>
+    <div class="app-shell">
       <aside class="sidebar" aria-label="Main navigation">
         <a class="brand" href="#" aria-label="Ruffryan13 Projects home">
           <span class="brand-mark">R<span>13</span></span>
@@ -49,19 +52,20 @@
 
         <div class="side-label">WORKSPACE</div>
         <nav class="side-nav">
-          <button class="nav-item active" data-filter="all" aria-pressed="true"><span aria-hidden="true">◈</span> Overview</button>
-          <button class="nav-item" data-filter="learn" aria-pressed="false"><span aria-hidden="true">✦</span> Learn</button>
-          <button class="nav-item" data-filter="play" aria-pressed="false"><span aria-hidden="true">▣</span> Play</button>
-          <button class="nav-item" data-filter="tools" aria-pressed="false"><span aria-hidden="true">⌘</span> Tools</button>
-          <button class="nav-item" data-filter="connect" aria-pressed="false"><span aria-hidden="true">⌁</span> Connect</button>
+          <button class="nav-item active" data-filter="all"><span class="nav-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-overview"></use></svg></span> Overview</button>
+          <button class="nav-item" data-filter="learn"><span class="nav-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-learn"></use></svg></span> Learn</button>
+          <button class="nav-item" data-filter="play"><span class="nav-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg></span> Play</button>
+          <button class="nav-item" data-filter="tools"><span class="nav-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-tools"></use></svg></span> Tools</button>
+          <button class="nav-item jarvis-nav" data-filter="jarvis"><span class="nav-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-jarvis"></use></svg></span> Jarvis</button>
+          <button class="nav-item" data-filter="connect"><span class="nav-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-connect"></use></svg></span> Connect</button>
         </nav>
 
         <div class="side-spacer"></div>
         <div class="sidebar-note">
-          <span class="note-spark">✳</span>
+          <span class="note-spark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-learn"></use></svg></span>
           <p>A little corner of the web, made for you.</p>
         </div>
-        <button class="nav-item side-settings" data-open="settings"><span>⚙</span> Settings</button>
+        <button class="nav-item side-settings" data-open="settings"><span class="nav-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-settings"></use></svg></span> Settings</button>
         <div class="profile-chip">
           <span class="avatar">R</span>
           <span><strong>Ruffryan13</strong><small>Personal space</small></span>
@@ -69,20 +73,21 @@
         </div>
       </aside>
 
-      <main class="main-content" id="main-content" tabindex="-1">
+      <main class="main-content">
         <header class="topbar">
           <div class="breadcrumbs"><span>Workspace</span><i>/</i><strong id="crumb-current">Overview</strong></div>
           <div class="top-actions">
             <label class="search-box">
-              <span aria-hidden="true">⌕</span>
+              <span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg></span>
               <input id="app-search" type="search" placeholder="Find an app..." aria-label="Find an app">
               <kbd>/</kbd>
             </label>
-            <button class="icon-button" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">☼</button>
+            <button class="icon-button" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sun"></use></svg></button>
+            <button class="icon-button sound-button" id="sound-toggle" aria-label="Turn on ambient sound" title="Ambient sound"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sound"></use></svg></button>
             <button class="icon-button notification-button" id="notification-toggle" aria-label="Show notifications" title="Notifications">
-              ♧<span class="notification-dot"></span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-bell"></use></svg><span class="notification-dot"></span>
             </button>
-            <button class="user-button" data-open="login"><span class="avatar small">R</span><span>Sign in</span><span aria-hidden="true">⌄</span></button>
+            <button class="user-button" data-open="login"><span class="avatar small">R</span><span>Sign in</span><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></span></button>
           </div>
         </header>
 
@@ -93,24 +98,24 @@
               <h1>Make room for <em>what’s next.</em></h1>
               <p>Learn something new, jump into a game, or open a tool. Your projects, all in one place.</p>
               <div class="welcome-actions">
-                <a class="button button-primary" href="#launchpad">Explore your apps <span aria-hidden="true">↘</span></a>
-                <button class="button button-quiet" data-open="notes">✎ &nbsp;Quick note</button>
+                <a class="button button-primary" href="#launchpad">Explore your apps <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a>
+                <button class="button button-quiet" data-open="notes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-note"></use></svg> Quick note</button>
               </div>
             </div>
             <div class="hero-art-wrap">
               <div class="art-glow"></div>
               <img class="hero-art" src="ruffryan13-world.png" alt="Square, circle-safe pixel-art computer overlooking a colorful block-built world">
-              <span class="art-caption">BUILD YOUR OWN WORLD <b>✳</b></span>
+              <span class="art-caption">BUILD YOUR OWN WORLD <b><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-learn"></use></svg></b></span>
             </div>
           </section>
 
           <section class="quick-strip" aria-label="Quick status">
-            <div class="quick-item"><span class="quick-icon purple">✦</span><span><strong>Curiosity mode</strong><small>Ready when you are</small></span></div>
+            <div class="quick-item"><span class="quick-icon purple"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-learn"></use></svg></span><span><strong>Curiosity mode</strong><small>Ready when you are</small></span></div>
             <div class="quick-divider"></div>
-            <div class="quick-item"><span class="quick-icon green">▣</span><span><strong>Game shelf</strong><small id="game-status">Chess is ready to play</small></span></div>
+            <div class="quick-item"><span class="quick-icon green"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg></span><span><strong>Game shelf</strong><small id="game-status">Offline chess bot ready</small></span></div>
             <div class="quick-divider"></div>
-            <div class="quick-item"><span class="quick-icon orange">☁</span><span><strong>Connected services</strong><small>None connected yet</small></span></div>
-            <button class="strip-arrow" data-open="settings" aria-label="Open settings">↗</button>
+            <div class="quick-item"><span class="quick-icon orange"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-cloud"></use></svg></span><span><strong>Connected services</strong><small>None connected yet</small></span></div>
+            <button class="strip-arrow" data-open="settings" aria-label="Open settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></button>
           </section>
 
           <section class="launch-section" id="launchpad">
@@ -120,10 +125,11 @@
                 <h2 id="section-title">Your launchpad<span class="heading-dot">.</span></h2>
               </div>
               <div class="view-controls" role="group" aria-label="Filter apps">
-                <button class="filter-chip selected" data-filter="all" aria-pressed="true">All apps <span id="app-count">15</span></button>
+                <button class="filter-chip selected" data-filter="all" aria-pressed="true">All apps <span id="app-count">18</span></button>
                 <button class="filter-chip" data-filter="learn" aria-pressed="false">Learn</button>
                 <button class="filter-chip" data-filter="play" aria-pressed="false">Play</button>
                 <button class="filter-chip" data-filter="tools" aria-pressed="false">Tools</button>
+                <button class="filter-chip" data-filter="jarvis" aria-pressed="false">Jarvis</button>
                 <button class="filter-chip" data-filter="connect" aria-pressed="false">Connect</button>
               </div>
             </div>
@@ -132,7 +138,7 @@
           </section>
 
           <footer class="page-footer">
-            <span>RUFFRYAN13 PROJECTS <b>•</b> YOUR SPACE ON THE WEB</span>
+            <span>RUFFRYAN13 PROJECTS <b aria-hidden="true">·</b> YOUR SPACE ON THE WEB</span>
             <span>Preview build <i>—</i> integrations need setup</span>
           </footer>
         </div>
@@ -141,13 +147,13 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="notification-popover" id="notification-popover" hidden>
-      <div class="popover-heading"><strong>Notifications</strong><button id="close-notifications" aria-label="Close notifications">×</button></div>
+      <div class="popover-heading"><strong>Notifications</strong><button id="close-notifications" aria-label="Close notifications"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg></button></div>
       <p class="notification-empty">You’re all caught up.<br><span>Updates will show here when services are connected.</span></p>
     </div>
 
     <dialog class="app-dialog" id="app-dialog" aria-labelledby="dialog-title">
-      <button class="dialog-close" id="dialog-close" aria-label="Close">×</button>
-      <div class="dialog-icon" id="dialog-icon">✦</div>
+      <button class="dialog-close" id="dialog-close" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg></button>
+      <div class="dialog-icon" id="dialog-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-learn"></use></svg></div>
       <div class="eyebrow" id="dialog-kicker">APP PREVIEW</div>
       <h2 id="dialog-title">App details</h2>
       <div class="dialog-status" id="dialog-status"></div>
